@@ -3,7 +3,7 @@ Officially-supported OSes
 
 - Debian 9.x and up
 - Ubuntu 16.04 and up
-- Fedora Server 34 and up with SELINUX in Permissive mode (see below for more details on SELINUX)
+- Fedora Server 25 and up with SELINUX in Permissive mode (see below for more details on SELINUX)
 
 Other LINUX distributions and other operating systems will work as long as they provide a web server with PHP 7.0.0 and up with mbstring, xml, curl, and posix_getuid() support. torrentwatch-xa itself requires PHP 7.0.0, which also satisfies PHPMailer's SMTP 5.2.23 library's need for PHP 5.6.0alpha3 or later to support TLS 1.1 and 1.2 in email triggers.
 
@@ -138,16 +138,16 @@ Manual Installation
     - `ls -l /etc/cron.d`
 - Skip to the section __Continue below for all distros:__ below.
 
-### Fedora Server 34 and up:
+### Fedora Server 25 and up:
 
-Note that these instructions will work for versions of Fedora Server going pretty far back--at least as far back as Fedora Server 25, but probably further back than that.
+Fedora Server 25 is the oldest release verified to work with these instructions, and it is also the oldest release that shipped PHP 7.0 out of the box (Fedora 23 and earlier shipped PHP 5.6). Fedora 24 also shipped PHP 7.0 and will probably work, but it is untested.
 
 The RedHat-derived distributions have extra security features that have to be dealt with: a built-in firewall and SELINUX. The firewall isn't too difficult to configure properly, but SELINUX is very complex and difficult. My recommendation, even though it is frowned upon by security experts, is to switch SELINUX to `Permissive` mode. If you wish to configure SELINUX properly in `Enforcing` mode, see the notes at the bottom of this file.
 
 - Start with a Fedora Server installation and log in as root. You must have root privileges to run these commands and install the files with the proper permissions.
 - If your OS is not up to date, update it now.
   - `sudo dnf update`
-- `sudo dnf install httpd php php-mbstring php-process git`
+- `sudo dnf install httpd php php-mbstring php-process php-xml git`
 - Add the firewall rule to allow access to httpd. (In CentOS 7, the zone is named `public` instead of `FedoraServer`.)
   - `sudo firewall-cmd --zone=FedoraServer --add-service=http --permanent`
   - `sudo firewall-cmd --reload`

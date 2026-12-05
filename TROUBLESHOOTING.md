@@ -64,7 +64,7 @@ Thus, even if your settings work with the Test button, they might not work with 
 
 #### Allowed memory size of ... exhausted
 
-PHP memory_limit may be too low to handle some of the larger feeds or if you have many feeds. Edit your php.ini file for Apache2 (typically /etc/php/7.0/apache2/php.ini) and increase the size of memory_limit to something reasonable for your system.
+PHP memory_limit may be too low to handle some of the larger feeds or if you have many feeds. Edit your php.ini file for Apache2 and increase the size of memory_limit to something reasonable for your system. The path includes the installed PHP version, so it varies by OS release--for example `/etc/php/7.0/apache2/php.ini` on Ubuntu 16.04/Debian 9, `/etc/php/8.1/apache2/php.ini` on Ubuntu 22.04, and `/etc/php/8.3/apache2/php.ini` on Ubuntu 24.04 (try `ls /etc/php/` to find yours).
 
 
 #### "I created a Favorite but it doesn't work, even though I see the item it should match in the feed list. I've tried reloading the page but it just doesn't start the auto-download."
